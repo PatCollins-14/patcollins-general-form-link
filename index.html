@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ask Patrick Collins | Free D&amp;S Playbook &amp; Home Buyer Guide</title>
-<meta name="description" content="Talk home mortgages with Patrick Collins, join the D&amp;S Newsletter, or get your free D&amp;S Playbook and Free Home Buyer Guide.">
+<title>Ask Patrick Collins | Couples’ Money Conversation, Reverse Mortgage Guide &amp; ADU Financing</title>
+<meta name="description" content="Talk home mortgages with Patrick Collins, join the D&amp;S Newsletter, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADU renovation and financing.">
 <meta name="author" content="Patrick Collins">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#262770">
@@ -21,16 +21,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ask Patrick Collins">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Ask Patrick Collins | Free D&amp;S Playbook &amp; Home Buyer Guide">
-<meta property="og:description" content="Talk home mortgages, join the D&amp;S Newsletter, or get your free D&amp;S Playbook and Free Home Buyer Guide.">
+<meta property="og:title" content="Ask Patrick Collins | Couples’ Money Conversation, Reverse Mortgage Guide &amp; ADU Financing">
+<meta property="og:description" content="Talk home mortgages, join the D&amp;S Newsletter, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADU renovation and financing.">
 <meta property="og:url" content="https://ask.patrickdcollins.com/">
 <meta property="og:image" content="https://ask.patrickdcollins.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="PC monogram with the text Ask Patrick Collins">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ask Patrick Collins | Free D&amp;S Playbook &amp; Home Buyer Guide">
-<meta name="twitter:description" content="Talk home mortgages, join the D&amp;S Newsletter, or get your free D&amp;S Playbook and Free Home Buyer Guide.">
+<meta name="twitter:title" content="Ask Patrick Collins | Couples’ Money Conversation, Reverse Mortgage Guide &amp; ADU Financing">
+<meta name="twitter:description" content="Talk home mortgages, join the D&amp;S Newsletter, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADU renovation and financing.">
 <meta name="twitter:image" content="https://ask.patrickdcollins.com/og-image.png">
 
 <!-- Structured data -->
@@ -50,8 +50,8 @@
       "@type": "WebPage",
       "@id": "https://ask.patrickdcollins.com/#webpage",
       "url": "https://ask.patrickdcollins.com/",
-      "name": "Ask Patrick Collins | Free D&S Playbook & Home Buyer Guide",
-      "description": "Talk home mortgages with Patrick Collins, join the D&S Newsletter, or get your free D&S Playbook and Free Home Buyer Guide.",
+      "name": "Ask Patrick Collins | Couples’ Money Conversation, Reverse Mortgage Guide & ADU Financing",
+      "description": "Talk home mortgages with Patrick Collins, join the D&S Newsletter, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADU renovation and financing.",
       "isPartOf": { "@id": "https://ask.patrickdcollins.com/#website" },
       "primaryImageOfPage": { "@type": "ImageObject", "url": "https://ask.patrickdcollins.com/og-image.png", "width": 1200, "height": 630 },
       "inLanguage": "en-US"
@@ -149,6 +149,7 @@
     box-shadow: 0 18px 60px rgba(11, 23, 40, .09);
   }
   .intro .eyebrow { letter-spacing: .18em; }
+  .signature { display: block; width: min(250px, 66%); height: auto; margin: 0 auto 14px; }
   .choice-list { display: grid; gap: 8px; max-width: 510px; margin: 20px auto 0; text-align: left; }
   .apply-link {
     display: inline-block; margin-top: 16px;
@@ -350,11 +351,15 @@
   <div class="stage-inner" id="app"></div>
   <noscript>
     <section class="intro">
+      <img class="signature" src="/signature.png" alt="Pat Collins" width="600" height="136">
       <h1 class="title">What can I help you with?</h1>
-      <p class="supporting">Choose where you want to start. JavaScript is needed for the free Playbook and Home Buyer Guide forms.</p>
+      <p class="supporting">Choose where you want to start.</p>
       <ul>
         <li><a href="https://check.letstalkhomemortgage.com/">Let’s Talk About Home Mortgages</a></li>
         <li><a href="https://dollarsnsense.io/#newsletter">Join D&amp;S Newsletter</a></li>
+        <li><a href="https://dns.patrickdcollins.com/the-debt-to-down-payment-conversation">Get the FREE Couples’ Money Conversation</a></li>
+        <li><a href="https://letstalkhomemortgage.com/reverse-guide/">Get my FREE Reverse Mortgage Guide</a></li>
+        <li><a href="https://financemyadu.io/">ADU Renovation &amp; Financing</a></li>
       </ul>
     </section>
   </noscript>
@@ -395,9 +400,11 @@ const CONFIG = {
 const INTRO = [
   { label: "Let’s Talk About Home Mortgages", icon: "talk", href: "https://check.letstalkhomemortgage.com/" },
   { label: "Join D&S Newsletter", icon: "mail", href: "https://dollarsnsense.io/#newsletter" },
-  { label: "Get my FREE D&S Playbook", icon: "book", flow: "playbook" },
-  { label: "Get my FREE Home Buyer Guide", icon: "key", flow: "guide" }
+  { label: "Get the FREE Couples’ Money Conversation", icon: "users", href: "https://dns.patrickdcollins.com/the-debt-to-down-payment-conversation" },
+  { label: "Get my FREE Reverse Mortgage Guide", icon: "home", href: "https://letstalkhomemortgage.com/reverse-guide/" },
+  { label: "ADU Renovation & Financing", icon: "building", href: "https://financemyadu.io/" }
 ];
+const SIGNATURE_SRC = "/signature.png";
 
 const FLOWS = {
   playbook: {
@@ -520,6 +527,7 @@ function renderIntro() {
   }).join("");
   app.innerHTML =
     '<section class="intro">' +
+      '<img class="signature" src="' + SIGNATURE_SRC + '" alt="Pat Collins" width="600" height="136">' +
       '<h1 class="title" tabindex="-1">What can I help you with?</h1>' +
       '<div class="choice-list">' + cards + '</div>' +
     '</section>';
