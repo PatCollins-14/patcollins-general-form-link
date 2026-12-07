@@ -330,11 +330,15 @@
     /* Keep the funnel vertically centered, nudged slightly above true center */
     .stage { align-items: center; padding: 20px 16px calc(9vh + env(safe-area-inset-bottom)); }
     .intro { padding: 24px 16px 20px; border-radius: 22px; }
-    .choice-list { margin-top: 18px; }
+    .choice-list { margin-top: 18px; gap: 7px; }
     .signature { width: min(260px, 70%); margin-bottom: 26px; }
     .choice-card, .answer-card { gap: 12px; padding: 12px; min-height: 60px; }
+    /* Eight buttons on the first screen: a little tighter, still easy to tap */
+    .choice-list .choice-card { padding: 10px 12px; min-height: 54px; }
     .choice-card .card-label { font-size: .97rem; }
     .icon-chip { width: 38px; height: 38px; border-radius: 11px; }
+    .choice-list .icon-chip { width: 34px; height: 34px; border-radius: 10px; }
+    .choice-list .card-label small { margin-top: 1px; font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .head { margin-bottom: 18px; }
     .flow-badge { width: 44px; height: 44px; border-radius: 14px; margin-bottom: 10px; }
     .back { min-height: 44px; margin-bottom: 6px; padding: 8px 14px 8px 10px; font-size: .85rem; }
@@ -365,10 +369,12 @@
       <ul>
         <li><a href="https://dns.patrickdcollins.com/the-debt-to-down-payment-conversation">Get the FREE Couples’ Money Conversation</a></li>
         <li><a href="https://letstalkhomemortgage.com/reverse-guide/">Get my FREE Reverse Mortgage Guide</a></li>
-        <li><a href="https://check.letstalkhomemortgage.com/">Let’s Talk About Home Mortgages</a></li>
-        <li><a href="https://letstalkadu.com/">Let’s Talk ADU</a></li>
-        <li><a href="https://www.letstalkrenovation.com/">Let’s Talk Renovation</a></li>
-        <li><a href="https://financemyadu.io/">Finance My ADU</a></li>
+        <li><a href="https://letstalkhomemortgage.com/">Get my mortgage options (Let’s Talk Home Mortgage)</a></li>
+        <li><a href="https://dollarsnsense.io/">Get out of debt, buy a home (Dollars &amp; Sense)</a></li>
+        <li><a href="https://letstalkadu.com/">Add an ADU to my property (Let’s Talk ADU)</a></li>
+        <li><a href="https://financemyadu.io/">Finance my ADU (Finance My ADU)</a></li>
+        <li><a href="https://www.letstalkrenovation.com/">Renovate my home (Let’s Talk Renovation)</a></li>
+        <li><a href="https://patrickdcollins.com/">Meet Pat Collins (PatrickDCollins.com)</a></li>
       </ul>
     </section>
   </noscript>
@@ -407,12 +413,14 @@ const CONFIG = {
    ========================================================================== */
 // First-screen choices, in order. An item with `href` opens that link; otherwise it starts FLOWS[flow].
 const INTRO = [
-  { label: "Get the FREE Couples’ Money Conversation", icon: "users", href: "https://dns.patrickdcollins.com/the-debt-to-down-payment-conversation" },
-  { label: "Get my FREE Reverse Mortgage Guide", icon: "home", href: "https://letstalkhomemortgage.com/reverse-guide/" },
-  { label: "Let’s Talk About Home Mortgages", icon: "talk", href: "https://check.letstalkhomemortgage.com/" },
-  { label: "Let’s Talk ADU", icon: "building", href: "https://letstalkadu.com/" },
-  { label: "Let’s Talk Renovation", icon: "wrench", href: "https://www.letstalkrenovation.com/" },
-  { label: "Finance My ADU", icon: "cash", href: "https://financemyadu.io/" }
+  { label: "Get the FREE Couples’ Money Conversation", sub: "Free workbook for couples", icon: "users", href: "https://dns.patrickdcollins.com/the-debt-to-down-payment-conversation" },
+  { label: "Get my FREE Reverse Mortgage Guide", sub: "Free guide for homeowners 62+", icon: "home", href: "https://letstalkhomemortgage.com/reverse-guide/" },
+  { label: "Get my mortgage options", sub: "Buy, refinance or reverse", icon: "talk", href: "https://letstalkhomemortgage.com/" },
+  { label: "Get out of debt, buy a home", sub: "Dollars & Sense for couples", icon: "book", href: "https://dollarsnsense.io/" },
+  { label: "Add an ADU to my property", sub: "Design to rent, start here", icon: "building", href: "https://letstalkadu.com/" },
+  { label: "Finance my ADU", sub: "See what I qualify for", icon: "cash", href: "https://financemyadu.io/" },
+  { label: "Renovate my home", sub: "Fund the upgrades you want", icon: "wrench", href: "https://www.letstalkrenovation.com/" },
+  { label: "Meet Pat Collins", sub: "Who I am and how I help", icon: "spark", href: "https://patrickdcollins.com/" }
 ];
 const SIGNATURE_SRC = "/signature.png";
 
@@ -530,7 +538,7 @@ function renderIntro() {
   const cards = INTRO.map(c => {
     const inner =
       '<span class="icon-chip">' + icon(c.icon) + '</span>' +
-      '<span class="card-label">' + esc(c.label) + '</span>' +
+      '<span class="card-label">' + esc(c.label) + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + '</span>' +
       '<span class="chev">' + icon("right") + '</span>';
     return c.href
       ? '<a class="choice-card" href="' + esc(c.href) + '" target="_top">' + inner + '</a>'
