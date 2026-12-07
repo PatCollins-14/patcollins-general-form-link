@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ask Patrick Collins | Couples’ Money Conversation, Reverse Mortgage Guide, ADUs &amp; Renovation</title>
-<meta name="description" content="Talk home mortgages with Patrick Collins, join the D&amp;S Newsletter, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADUs, renovation and ADU financing.">
+<meta name="description" content="Talk home mortgages with Patrick Collins, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADUs, renovation and ADU financing.">
 <meta name="author" content="Patrick Collins">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#262770">
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="Ask Patrick Collins">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Ask Patrick Collins | Couples’ Money Conversation, Reverse Mortgage Guide, ADUs &amp; Renovation">
-<meta property="og:description" content="Talk home mortgages, join the D&amp;S Newsletter, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADUs, renovation and ADU financing.">
+<meta property="og:description" content="Talk home mortgages, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADUs, renovation and ADU financing.">
 <meta property="og:url" content="https://ask.patrickdcollins.com/">
 <meta property="og:image" content="https://ask.patrickdcollins.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <meta property="og:image:alt" content="PC monogram with the text Ask Patrick Collins">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ask Patrick Collins | Couples’ Money Conversation, Reverse Mortgage Guide, ADUs &amp; Renovation">
-<meta name="twitter:description" content="Talk home mortgages, join the D&amp;S Newsletter, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADUs, renovation and ADU financing.">
+<meta name="twitter:description" content="Talk home mortgages, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADUs, renovation and ADU financing.">
 <meta name="twitter:image" content="https://ask.patrickdcollins.com/og-image.png">
 
 <!-- Structured data -->
@@ -51,7 +51,7 @@
       "@id": "https://ask.patrickdcollins.com/#webpage",
       "url": "https://ask.patrickdcollins.com/",
       "name": "Ask Patrick Collins | Couples’ Money Conversation, Reverse Mortgage Guide, ADUs & Renovation",
-      "description": "Talk home mortgages with Patrick Collins, join the D&S Newsletter, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADUs, renovation and ADU financing.",
+      "description": "Talk home mortgages with Patrick Collins, get the free Couples’ Money Conversation or Reverse Mortgage Guide, or explore ADUs, renovation and ADU financing.",
       "isPartOf": { "@id": "https://ask.patrickdcollins.com/#website" },
       "primaryImageOfPage": { "@type": "ImageObject", "url": "https://ask.patrickdcollins.com/og-image.png", "width": 1200, "height": 630 },
       "inLanguage": "en-US"
@@ -150,7 +150,13 @@
   }
   .intro .eyebrow { letter-spacing: .18em; }
   .intro-wrap { width: 100%; max-width: 610px; display: flex; flex-direction: column; align-items: center; }
-  .signature { display: block; width: min(300px, 72%); height: auto; margin: 0 auto 18px; }
+  .signature { display: block; width: min(300px, 72%); height: auto; margin: 0 auto 34px; }
+  /* Desktop: two columns so every option shows on one screen */
+  @media (min-width: 860px) {
+    .intro-wrap { max-width: 900px; }
+    .intro-wrap .intro { max-width: 900px; padding: 30px 36px 32px; }
+    .intro-wrap .choice-list { grid-template-columns: 1fr 1fr; gap: 12px; max-width: none; margin-top: 22px; }
+  }
   .choice-list { display: grid; gap: 8px; max-width: 510px; margin: 20px auto 0; text-align: left; }
   .apply-link {
     display: inline-block; margin-top: 16px;
@@ -325,7 +331,7 @@
     .stage { align-items: center; padding: 20px 16px calc(9vh + env(safe-area-inset-bottom)); }
     .intro { padding: 24px 16px 20px; border-radius: 22px; }
     .choice-list { margin-top: 18px; }
-    .signature { width: min(260px, 70%); margin-bottom: 14px; }
+    .signature { width: min(260px, 70%); margin-bottom: 26px; }
     .choice-card, .answer-card { gap: 12px; padding: 12px; min-height: 60px; }
     .choice-card .card-label { font-size: .97rem; }
     .icon-chip { width: 38px; height: 38px; border-radius: 11px; }
@@ -358,7 +364,6 @@
       <p class="supporting">Choose where you want to start.</p>
       <ul>
         <li><a href="https://check.letstalkhomemortgage.com/">Let’s Talk About Home Mortgages</a></li>
-        <li><a href="https://dollarsnsense.io/#newsletter">Join D&amp;S Newsletter</a></li>
         <li><a href="https://dns.patrickdcollins.com/the-debt-to-down-payment-conversation">Get the FREE Couples’ Money Conversation</a></li>
         <li><a href="https://letstalkhomemortgage.com/reverse-guide/">Get my FREE Reverse Mortgage Guide</a></li>
         <li><a href="https://letstalkadu.com/">Let’s Talk ADU</a></li>
@@ -403,7 +408,6 @@ const CONFIG = {
 // First-screen choices, in order. An item with `href` opens that link; otherwise it starts FLOWS[flow].
 const INTRO = [
   { label: "Let’s Talk About Home Mortgages", icon: "talk", href: "https://check.letstalkhomemortgage.com/" },
-  { label: "Join D&S Newsletter", icon: "mail", href: "https://dollarsnsense.io/#newsletter" },
   { label: "Get the FREE Couples’ Money Conversation", icon: "users", href: "https://dns.patrickdcollins.com/the-debt-to-down-payment-conversation" },
   { label: "Get my FREE Reverse Mortgage Guide", icon: "home", href: "https://letstalkhomemortgage.com/reverse-guide/" },
   { label: "Let’s Talk ADU", icon: "building", href: "https://letstalkadu.com/" },
