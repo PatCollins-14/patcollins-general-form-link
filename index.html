@@ -150,9 +150,9 @@
   }
   .intro .eyebrow { letter-spacing: .18em; }
   .intro-wrap { width: 100%; max-width: 610px; display: flex; flex-direction: column; align-items: center; }
-  .signature { display: block; width: min(300px, 72%); height: auto; margin: 0 auto 14px; }
+  .signature { display: block; width: min(300px, 72%); height: auto; margin: 0 auto 34px; }
   /* Social links under the signature */
-  .social { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px 6px; margin: 0 auto 22px; padding: 0; list-style: none; }
+  .social { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px 6px; margin: 22px auto 0; padding: 0; list-style: none; }
   .social li { width: 84px; display: flex; justify-content: center; }
   .social a { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; text-decoration: none; color: var(--ink-soft); }
   .social .ico {
@@ -346,8 +346,8 @@
     .stage { align-items: center; padding: 20px 16px calc(9vh + env(safe-area-inset-bottom)); }
     .intro { padding: 24px 16px 20px; border-radius: 22px; }
     .choice-list { margin-top: 18px; gap: 7px; }
-    .signature { width: min(260px, 70%); margin-bottom: 12px; }
-    .social { margin-bottom: 18px; }
+    .signature { width: min(260px, 70%); margin-bottom: 26px; }
+    .social { margin-top: 18px; }
     .social .ico { width: 42px; height: 42px; }
     .social .lbl { font-size: 10px; }
     .choice-card, .answer-card { gap: 12px; padding: 12px; min-height: 60px; }
@@ -385,7 +385,6 @@
   <div class="stage-inner" id="app"></div>
   <noscript>
     <img class="signature" src="/signature.png" alt="Pat Collins" width="600" height="136">
-    <p class="center"><a href="https://www.instagram.com/_patrickdcollins/">Instagram</a> · <a href="https://www.tiktok.com/@_patrickdcollins">TikTok</a> · <a href="https://www.youtube.com/channel/UCTm6u7RHmxuaN5ivbM4G2bg">YouTube</a> · <a href="https://www.facebook.com/dns.patcollins">D&amp;S Facebook</a> · <a href="https://www.facebook.com/patrickcollinsnmls1628553/">LTHM Facebook</a></p>
     <section class="intro">
       <h1 class="title">What can I help you with?</h1>
       <p class="supporting">Choose where you want to start.</p>
@@ -400,6 +399,7 @@
         <li><a href="https://patrickdcollins.com/">Meet Pat Collins (PatrickDCollins.com)</a></li>
       </ul>
     </section>
+    <p class="center"><a href="https://www.instagram.com/_patrickdcollins/">Instagram</a> · <a href="https://www.tiktok.com/@_patrickdcollins">TikTok</a> · <a href="https://www.youtube.com/channel/UCTm6u7RHmxuaN5ivbM4G2bg">YouTube</a> · <a href="https://www.facebook.com/dns.patcollins">D&amp;S Facebook</a> · <a href="https://www.facebook.com/patrickcollinsnmls1628553/">LTHM Facebook</a></p>
   </noscript>
 </main>
 
@@ -584,13 +584,13 @@ function renderIntro() {
   app.innerHTML =
     '<div class="intro-wrap">' +
       '<img class="signature" src="' + SIGNATURE_SRC + '" alt="Pat Collins" width="600" height="136">' +
-      '<ul class="social" aria-label="Follow Pat Collins">' +
-        SOCIAL.map(s => '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener" title="' + esc(s.title || ("Pat Collins on " + s.name)) + '"><span class="ico">' + s.svg + '</span><span class="lbl">' + esc(s.name) + '</span></a></li>').join("") +
-      '</ul>' +
       '<section class="intro">' +
         '<h1 class="title" tabindex="-1">What can I help you with?</h1>' +
         '<div class="choice-list">' + cards + '</div>' +
       '</section>' +
+      '<ul class="social" aria-label="Follow Pat Collins">' +
+        SOCIAL.map(s => '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener" title="' + esc(s.title || ("Pat Collins on " + s.name)) + '"><span class="ico">' + s.svg + '</span><span class="lbl">' + esc(s.name) + '</span></a></li>').join("") +
+      '</ul>' +
     '</div>';
   $$("[data-flow]").forEach(b => b.addEventListener("click", () => startFlow(b.dataset.flow)));
 }
