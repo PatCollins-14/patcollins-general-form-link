@@ -150,7 +150,21 @@
   }
   .intro .eyebrow { letter-spacing: .18em; }
   .intro-wrap { width: 100%; max-width: 610px; display: flex; flex-direction: column; align-items: center; }
-  .signature { display: block; width: min(300px, 72%); height: auto; margin: 0 auto 34px; }
+  .signature { display: block; width: min(300px, 72%); height: auto; margin: 0 auto 14px; }
+  /* Social links under the signature */
+  .social { display: flex; justify-content: center; align-items: flex-start; gap: 10px; margin: 0 auto 22px; padding: 0; list-style: none; }
+  .social a { display: flex; flex-direction: column; align-items: center; gap: 5px; text-decoration: none; color: var(--ink-soft); }
+  .social .ico {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    background: #fff; border: 1.5px solid var(--line); box-shadow: 0 2px #0b172805;
+    transition: transform .16s cubic-bezier(.23,1,.32,1), color .16s, border-color .16s, box-shadow .16s;
+  }
+  .social .lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; color: var(--ink-mute); }
+  .social a:hover { color: var(--ink); }
+  .social a:hover .ico { border-color: var(--amber); transform: translateY(-2px); box-shadow: 0 8px 18px #0b172814; }
+  .social a:hover .lbl { color: var(--ink); }
+  .social a:active .ico { transform: scale(.96); }
+  .social svg { width: 18px; height: 18px; display: block; }
   /* Desktop: two columns so every option shows on one screen */
   @media (min-width: 860px) {
     .intro-wrap { max-width: 900px; }
@@ -331,7 +345,10 @@
     .stage { align-items: center; padding: 20px 16px calc(9vh + env(safe-area-inset-bottom)); }
     .intro { padding: 24px 16px 20px; border-radius: 22px; }
     .choice-list { margin-top: 18px; gap: 7px; }
-    .signature { width: min(260px, 70%); margin-bottom: 26px; }
+    .signature { width: min(260px, 70%); margin-bottom: 12px; }
+    .social { gap: 8px; margin-bottom: 18px; }
+    .social .ico { width: 42px; height: 42px; }
+    .social .lbl { font-size: 10px; }
     .choice-card, .answer-card { gap: 12px; padding: 12px; min-height: 60px; }
     /* Eight buttons on the first screen: a little tighter, still easy to tap */
     .choice-list .choice-card { padding: 10px 12px; min-height: 54px; }
@@ -363,6 +380,7 @@
   <div class="stage-inner" id="app"></div>
   <noscript>
     <img class="signature" src="/signature.png" alt="Pat Collins" width="600" height="136">
+    <p class="center"><a href="https://www.instagram.com/_patrickdcollins/">Instagram</a> · <a href="https://www.tiktok.com/@_patrickdcollins">TikTok</a> · <a href="https://www.youtube.com/channel/UCTm6u7RHmxuaN5ivbM4G2bg">YouTube</a> · <a href="https://www.facebook.com/dns.patcollins">Facebook</a> · <a href="https://www.facebook.com/patrickcollinsnmls1628553/">Facebook NMLS</a></p>
     <section class="intro">
       <h1 class="title">What can I help you with?</h1>
       <p class="supporting">Choose where you want to start.</p>
@@ -423,6 +441,20 @@ const INTRO = [
   { label: "Meet Pat Collins", sub: "Who I am and how I help", icon: "spark", href: "https://patrickdcollins.com/" }
 ];
 const SIGNATURE_SRC = "/signature.png";
+
+// Social links shown under the signature, in order.
+const SOCIAL = [
+  { name: "Instagram", href: "https://www.instagram.com/_patrickdcollins/",
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>' },
+  { name: "TikTok", href: "https://www.tiktok.com/@_patrickdcollins",
+    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.04-2.82h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.26 0 .5.04.74.1V9.73a5.7 5.7 0 1 0 4.96 5.65V9.01a7.3 7.3 0 0 0 4.27 1.37V7.3a4.28 4.28 0 0 1-3.23-1.48z"/></svg>' },
+  { name: "YouTube", href: "https://www.youtube.com/channel/UCTm6u7RHmxuaN5ivbM4G2bg",
+    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>' },
+  { name: "Facebook", title: "Pat Collins on Facebook", href: "https://www.facebook.com/dns.patcollins",
+    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.2h2.9V4.3H14c-2.9 0-4.6 1.8-4.6 4.7v2.2H7v3.9h2.4V22h4v-6.9h3l.5-3.9h-3.5V9.3c0-.7.3-1.1 1.1-1.1z"/></svg>' },
+  { name: "Facebook NMLS", title: "Patrick Collins NMLS on Facebook", href: "https://www.facebook.com/patrickcollinsnmls1628553/",
+    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.2h2.9V4.3H14c-2.9 0-4.6 1.8-4.6 4.7v2.2H7v3.9h2.4V22h4v-6.9h3l.5-3.9h-3.5V9.3c0-.7.3-1.1 1.1-1.1z"/></svg>' }
+];
 
 const FLOWS = {
   playbook: {
@@ -547,6 +579,9 @@ function renderIntro() {
   app.innerHTML =
     '<div class="intro-wrap">' +
       '<img class="signature" src="' + SIGNATURE_SRC + '" alt="Pat Collins" width="600" height="136">' +
+      '<ul class="social" aria-label="Follow Pat Collins">' +
+        SOCIAL.map(s => '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener" title="' + esc(s.title || ("Pat Collins on " + s.name)) + '"><span class="ico">' + s.svg + '</span><span class="lbl">' + esc(s.name) + '</span></a></li>').join("") +
+      '</ul>' +
       '<section class="intro">' +
         '<h1 class="title" tabindex="-1">What can I help you with?</h1>' +
         '<div class="choice-list">' + cards + '</div>' +
