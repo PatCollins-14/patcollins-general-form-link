@@ -165,6 +165,10 @@
   .social a:hover .ico { border-color: var(--amber); transform: translateY(-2px); box-shadow: 0 8px 18px #0b172814; }
   .social a:hover .lbl { color: var(--ink); }
   .social a:active .ico { transform: scale(.96); }
+  /* Licensing disclosure under the social row */
+  .lic { margin: 18px auto 0; max-width: 560px; padding: 0 8px; text-align: center; font-size: 10.5px; line-height: 1.65; color: var(--ink-mute); }
+  .lic span { white-space: nowrap; }
+  .lic a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .social svg { width: 18px; height: 18px; display: block; }
   /* Desktop: two columns so every option shows on one screen */
   @media (min-width: 860px) {
@@ -400,6 +404,7 @@
       </ul>
     </section>
     <p class="center"><a href="https://www.instagram.com/_patrickdcollins/">Instagram</a> · <a href="https://www.tiktok.com/@_patrickdcollins">TikTok</a> · <a href="https://www.youtube.com/channel/UCTm6u7RHmxuaN5ivbM4G2bg">YouTube</a> · <a href="https://www.facebook.com/dns.patcollins">D&amp;S Facebook</a> · <a href="https://www.facebook.com/patrickcollinsnmls1628553/">LTHM Facebook</a></p>
+    <p class="lic"><span>Pat Collins · NMLS #1628553</span> · <span>CA DRE #02143449</span> · <span>Licensed in AZ, CA, NM, TN, TX and VA</span><br><span>E Mortgage Capital Inc. · NMLS #1416824</span> · <span>Equal Housing Opportunity</span> · <span><a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a></span></p>
   </noscript>
 </main>
 
@@ -591,6 +596,7 @@ function renderIntro() {
       '<ul class="social" aria-label="Follow Pat Collins">' +
         SOCIAL.map(s => '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener" title="' + esc(s.title || ("Pat Collins on " + s.name)) + '"><span class="ico">' + s.svg + '</span><span class="lbl">' + esc(s.name) + '</span></a></li>').join("") +
       '</ul>' +
+      '<p class="lic"><span>Pat Collins · NMLS #1628553</span> · <span>CA DRE #02143449</span> · <span>Licensed in AZ, CA, NM, TN, TX and VA</span><br><span>E Mortgage Capital Inc. · NMLS #1416824</span> · <span>Equal Housing Opportunity</span> · <span><a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a></span></p>' +
     '</div>';
   $$("[data-flow]").forEach(b => b.addEventListener("click", () => startFlow(b.dataset.flow)));
 }
