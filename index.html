@@ -152,8 +152,9 @@
   .intro-wrap { width: 100%; max-width: 610px; display: flex; flex-direction: column; align-items: center; }
   .signature { display: block; width: min(300px, 72%); height: auto; margin: 0 auto 14px; }
   /* Social links under the signature */
-  .social { display: flex; justify-content: center; align-items: flex-start; gap: 10px; margin: 0 auto 22px; padding: 0; list-style: none; }
-  .social a { display: flex; flex-direction: column; align-items: center; gap: 5px; text-decoration: none; color: var(--ink-soft); }
+  .social { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px 6px; margin: 0 auto 22px; padding: 0; list-style: none; }
+  .social li { width: 84px; display: flex; justify-content: center; }
+  .social a { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; text-decoration: none; color: var(--ink-soft); }
   .social .ico {
     display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
     background: #fff; border: 1.5px solid var(--line); box-shadow: 0 2px #0b172805;
@@ -346,7 +347,7 @@
     .intro { padding: 24px 16px 20px; border-radius: 22px; }
     .choice-list { margin-top: 18px; gap: 7px; }
     .signature { width: min(260px, 70%); margin-bottom: 12px; }
-    .social { gap: 8px; margin-bottom: 18px; }
+    .social { margin-bottom: 18px; }
     .social .ico { width: 42px; height: 42px; }
     .social .lbl { font-size: 10px; }
     .choice-card, .answer-card { gap: 12px; padding: 12px; min-height: 60px; }
@@ -364,6 +365,10 @@
     .field-input { padding: 14px 14px; }
     .done .eyebrow { font-size: 11px; }
     .booking { width: 100%; }
+  }
+  /* Narrow phones: social links in two even rows (3 + 2) */
+  @media (max-width: 479px) {
+    .social { max-width: 264px; }
   }
   /* Short screens (landscape phones): let the page scroll from the top */
   @media (max-height: 520px) {
